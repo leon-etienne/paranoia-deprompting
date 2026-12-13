@@ -1,0 +1,16 @@
+# PyTorch for NVIDIA GPUs. On a Mac or without a GPU, delete the next line (search and read tokens only, no images)
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch>=2.7
+transformers>=4.44
+diffusers>=0.30
+accelerate>=0.30
+safetensors>=0.4
+huggingface-hub>=0.23
+
+pandas>=2.1
+Pillow>=10
+
+jupyterlab>=4
+ipykernel>=6
+ipywidgets>=8

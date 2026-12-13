@@ -18,6 +18,12 @@ pip install -r requirements.txt
 The first run downloads model weights from Hugging Face. Most CLIP examples run
 on CPU; SDXL and evolutionary search expect CUDA.
 
+## Workshop
+
+[`workshop/`](workshop/README.md): find tokens, read them, and make images
+from them. To start, open [`00_Setup`](workshop/00_Setup.ipynb) and run all
+cells.
+
 ## Field guide
 
 | Question | Experiments | Notebook |
