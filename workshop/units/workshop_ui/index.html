@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNITS · Token workshop</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+<header><strong>UNITS</strong><nav>
+<button>Text (Gemma 4)</button><button>Map</button><button>Prompt SDXL (CLIP)</button><button>Prompt SANA</button>
+</nav><div class="job"><small id="status" role="status" hidden></small><button id="cancel" hidden>Cancel</button><button id="classroom" aria-label="Rendering jobs">Queue<b id="queueCount" hidden></b></button><button id="helpBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button></div></header>
+<main>
+<section id="text"><article>
+<div class="subtabs" role="tablist"><button id="subNext" role="tab" aria-selected="true">Next token</button><button id="subVar" role="tab" aria-selected="false">Variable</button></div>
+<div id="paneNext">
+<textarea id="sentence" aria-label="Prompt">My name is Alice and I am</textarea>
+<div><span class="seg" role="group" aria-label="Mode"><button id="modeRaw" class="active">Raw text</button><button id="modeChat">Assistant reply</button></span>
+<button class="go" id="next">Next token</button><button id="more">Continue</button>
+<label><input type="number" id="length" min="1" max="300" value="30"> tokens</label></div>
+<p id="modeHint">Raw continues your words exactly as typed.</p>
+<div id="trail"></div><div id="continuation"></div><div id="options"></div><details><summary>Input tokens</summary><div id="inputPieces"></div></details><details id="branchList"><summary>Branches</summary><div id="branches"></div></details>
+</div>
+<div id="paneVar" hidden>
+<textarea id="template" aria-label="Sentence with variable">My name is [Variable], I am happy because</textarea>
+<label>Replace [Variable] with up to 12 comma-separated values
+<input id="values" value="Alice, Bob, Mohammed, Mei, Jürgen"></label>
+<button class="go" id="compare">Complete</button>
+<label><input type="number" id="amount" min="1" max="120" value="20"> tokens</label>
+<p>Underlining marks the first difference between completions. Scores are first-token probabilities.</p><div id="results"></div><div id="variableHistory"></div><button id="saveText">Export text runs</button><button id="compareText">Compare tokenizations</button>
+</div>
+</article></section>
+<section hidden id="map"><article>
+<div class="tools"><h2>Token space</h2><select id="space" aria-label="Vocabulary"><option value="sana">Gemma 2 · SANA encoder</option><option value="xl">CLIP · SDXL encoder</option></select><button id="reset">Clear search</button><button class="what" aria-label="Map legend" title="Red · search match　Orange · related token　Hollow · estimated position (not in the overview sample)　Gold ring · pin. Cosine over static token embeddings, not sentence meaning. Drag to pan · Scroll to zoom · Click to explore · Fit shows the whole overview.">ⓘ</button></div>
+<form id="semantic"><input id="idea" placeholder="Find related tokens for a word or phrase" aria-label="Semantic search"><button class="go">Explore</button></form>
+<div class="tools navigation"><button id="prev" disabled>← Back</button><button id="fwd" disabled>Forward →</button><button id="fit">Fit</button><button id="pin" disabled>Pin</button></div>
+<div id="pins"></div><details id="metrics" hidden open><summary>Pairwise cosine · shared neighbors</summary><div></div></details><p id="info" role="status"></p><canvas title="Drag to pan · Scroll to zoom · Click to explore"></canvas>
+<div class="tools"><label><input id="links" type="checkbox" checked> Similarity links</label><output id="point"></output></div>
+</article><article><h3 id="nearTitle">Nearest tokens</h3><div id="related"></div><details id="dictFold"><summary>Dictionary</summary><aside></aside></details></article></section>
+<template id="dictionary"><h3></h3><div class="source"><input class="lookup" aria-label="Dictionary search" placeholder="Text or #ID"><select aria-label="Search mode" class="method"><option value="literal">Spelling</option><option value="similar">Similarity</option></select></div>
+<div class="found" tabindex="0" aria-label="Dictionary results"></div></template>
+<template id="prompt">
+<article><div class="editBody"><h2></h2>
+<div class="tools"><b>Sequence</b><small class="counter"></small><button class="undo" disabled>↶ Undo</button><button class="redo" disabled>↷ Redo</button><button class="clear">Clear</button></div>
+<div class="tokens" tabindex="0" aria-label="Token sequence"></div>
+<div class="readout"><small>Decoded</small><output class="decoded"></output><button class="editText" title="Copy decoded text into a new draft">Edit text</button><small class="delta"></small></div>
+<div class="source replaceText"><textarea rows="1" aria-label="Image prompt" placeholder="Type to replace the sequence">a red moon over the sea</textarea><button class="build">Tokenize ↵</button><button class="discard" hidden>Discard</button></div>
+<div class="goRow"><button class="go" disabled>Generate 4 images</button></div>
+<p class="notice" role="status"></p>
+<div class="splits" hidden><div class="tools"><b></b><button class="locate">Map ↗</button><button class="contains">Contains</button><button class="close">Close ×</button></div><div class="inspectorModes"><button class="spellMode" aria-pressed="true">Spellings</button><button class="nearMode" aria-pressed="false">Related</button><button class="detailMode" aria-pressed="false">Details</button></div><div class="facts" hidden></div><div class="merge" hidden></div><div class="panelCols"><div class="spellPane"><div class="rows"></div><div class="sentinel" hidden></div></div><div class="nearPane" hidden><small>Choose a replacement</small><div class="similar"></div></div></div></div>
+</div>
+</article><article><h2>Image set</h2><div class="gallery"></div></article><aside class="library"></aside>
+</template>
+</main><script type="module" src="app.js"></script></html>
