@@ -17,6 +17,9 @@
 .timeline .entry>button:first-child{flex:1;min-width:0;display:flex;align-items:center;text-align:left;gap:8px;font:12px Consolas,monospace}
 .timeline .entry>button:first-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .timeline .entry small{font-size:11px;color:#697362;white-space:nowrap}
+.historyTokens{display:block;font:12px/1.4 Consolas,monospace;color:#52624b;white-space:pre-wrap;overflow-wrap:anywhere}
+.historyTools .historyTokens{margin:0 0 6px}
+.timeline .entry .historyTokens{overflow:hidden;text-overflow:ellipsis;white-space:pre}
 .timeline button.active{background:#fff;box-shadow:inset 0 0 0 1px #97ab89;border-color:#97ab89}
 .timeline .entryRemove{font-size:12px;padding:2px 6px;background:transparent;border-color:transparent;color:#66745e}
 .timeline .entryRemove:hover{color:#b63621;background:#f7e8e4}

@@ -1,7 +1,16 @@
 import {attachExport} from './experiments.js'
 import {button} from './app.js'
 export const archives={}
-const labelOf=run=>run.decoded?.trim()?run.decoded:run.seq.map(x=>x[1]).join(' · ')
+const tokensOf=run=>run.seq.map(([,piece])=>piece).join(' · ')
+const labelOf=run=>run.decoded?.trim()?run.decoded:tokensOf(run)
+function showTokens(root,run){
+  const spelling=tokensOf(run)
+  if(spelling===labelOf(run))return
+  const line=document.createElement('small')
+  line.className='historyTokens'
+  line.textContent=spelling
+  root.append(line)
+}
 export function historyPanel(kind,el,restore){
   const gallery=el('.gallery'),panel=gallery.parentElement
   const entries=archives[kind]=JSON.parse(localStorage.getItem('runs-'+kind)||'[]')
@@ -24,8 +33,9 @@ export function historyPanel(kind,el,restore){
     const caption=document.createElement('p')
     caption.textContent=labelOf(current)
     caption.className='caption'
-    caption.title=current.seq.map(x=>x[1]).join(' · ')
+    caption.title=tokensOf(current)
     toolbar.append(caption)
+    showTokens(toolbar,current)
     button(toolbar,'Restore sequence',()=>restore(current))
     attachExport(toolbar,[current])
     for(let i=0;i<4;i++){
@@ -55,7 +65,8 @@ export function historyPanel(kind,el,restore){
       thumb.loading='lazy';thumb.alt=''
       const text=document.createElement('span')
       text.textContent=labelOf(run)+' · '+ago(run.time)
-      text.title=run.seq.map(x=>x[1]).join(' · ')
+      text.title=tokensOf(run)
+      showTokens(text,run)
       b.append(thumb,text)
       b.classList.toggle('active',run===current)
       const rm=button(row,'×',e=>{
