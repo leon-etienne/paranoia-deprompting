@@ -1,6 +1,6 @@
 # UNITS · engineering handoff
 
-The [README](README.md) is the user-facing install and launch guide. Run all commands from this folder. The app has no dependency on the parent repository. The web interface and the Python API share a generation layer.
+The [README](../README.md) is the user-facing install and launch guide. Run the uv commands from the `Speaking the token language` folder; run the test commands below from this `interface` folder. The app has no dependency on the parent repository. The web interface and the Python API share a generation layer.
 
 ## Boundaries
 
@@ -16,7 +16,7 @@ The [README](README.md) is the user-facing install and launch guide. Run all com
 | [workshop.py](units/workshop.py) | FastAPI routes, request validation, receipts and one GPU worker |
 | [workshop_map.py](units/workshop_map.py) | Full-vocabulary cosine retrieval and estimated locations outside the map samples |
 | [workshop_ui](units/workshop_ui) | Static HTML, JavaScript and CSS. No bundler |
-| [workshop_tools.py](workshop_tools.py) | Notebook configuration, contact sheets and PNG export |
+| [workshop_tools.py](../python%20notebook/workshop_tools.py) | Notebook configuration, contact sheets and PNG export |
 
 The editable source directory includes the notebooks and helper module. The wheel contains the units package, CLI, UI and two map datasets. Student workstations need just Pillow and a Python kernel when using the source folder and a shared host.
 

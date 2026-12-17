@@ -26,7 +26,7 @@ host = [
 lab = ["jupyterlab>=4,<5", "ipykernel>=6", "nbclient>=0.10"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["units"]
+packages = ["interface/units"]
 
 [tool.uv]
 environments = [

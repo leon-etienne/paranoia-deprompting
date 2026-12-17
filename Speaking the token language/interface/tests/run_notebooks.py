@@ -4,7 +4,7 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2] / "python notebook"
 if not os.getenv("WORKSHOP_URL"):
     raise SystemExit("Set WORKSHOP_URL to a running test workshop first.")
 for path in sorted(root.glob("[0-9][0-9]_*.ipynb")):

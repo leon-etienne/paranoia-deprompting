@@ -1,10 +1,10 @@
-# UNITS · A workshop on tokenization
+# Speaking the token language
 
 Build a prompt from individual token IDs. Take one token apart, keep the decoded sentence the same and see how the image changes. Explore CLIP and Gemma 2 in the map, then try next-token predictions and substitutions with Gemma 4.
 
-**For students** · Open the instructor’s link in a browser. No installation is needed for the four tabs. For Python, start with [00 · Setup](00_Setup.ipynb).
+**For students** · Open the instructor’s link in a browser. No installation is needed for the four tabs. For Python, start with [00 · Connect](python%20notebook/00_Connect.ipynb).
 
-**For instructors** · Run one GPU host for the room. This folder contains the full app, map data, notebook client and a locked Python environment. You can copy just this folder. Weights, generated images, sign-in details and a running tunnel stay on the host.
+**For instructors** · Run one GPU host for the room. [interface](interface) holds the web app and server, [python notebook](python%20notebook) holds the notebooks. This folder contains the full app, map data, notebook client and a locked Python environment. You can copy just this folder. Weights, generated images, sign-in details and a running tunnel stay on the host.
 
 ## Install on the GPU host
 
@@ -24,10 +24,10 @@ Clone the repository once. If you have the ZIP, extract it and start inside the 
 
 ```sh
 git clone https://github.com/leon-etienne/paranoia-deprompting.git
-cd paranoia-deprompting/workshop
+cd "paranoia-deprompting/Speaking the token language"
 ```
 
-Run these commands **inside workshop**. No virtual environment activation is needed.
+Run these commands **inside Speaking the token language**. No virtual environment activation is needed.
 
 ```sh
 uv sync --locked --extra host --group lab
@@ -40,7 +40,7 @@ Open [the local workshop](http://127.0.0.1:8761/). Leave the terminal running. T
 
 ### Model access and reinstalling
 
-Preparation downloads missing files at the revisions in [checkpoints.py](units/checkpoints.py). It is safe to rerun an interrupted download. For access errors, open the relevant model page, accept any required terms with your own account, run `uv run --no-sync hf auth login`, and repeat `units prepare`. Never commit a token or put it in a notebook.
+Preparation downloads missing files at the revisions in [checkpoints.py](interface/units/checkpoints.py). It is safe to rerun an interrupted download. For access errors, open the relevant model page, accept any required terms with your own account, run `uv run --no-sync hf auth login`, and repeat `units prepare`. Never commit a token or put it in a notebook.
 
 | Tab | Checkpoint | Fixed behavior |
 | --- | --- | --- |
@@ -76,21 +76,25 @@ To stop, press Ctrl+C in the tunnel terminal, wait for the local queue to finish
 
 ## Code workshop
 
+The notebooks are in [python notebook](python%20notebook).
+
 | Notebook | Exercise |
 | --- | --- |
-| [00 · Setup](00_Setup.ipynb) | Connect to the shared GPU or choose local mode |
-| [01 · Tokens](01_Tokens.ipynb) | Find IDs, split a token in context, follow neighbors, save a sequence |
-| [02 · Images](02_Images.ipynb) | Send exact IDs, inspect four fixed seeds, save an original PNG |
-| [03 · Text](03_Text.ipynb) | Inspect next-token probabilities and change one variable |
+| [00](python%20notebook/00_Connect.ipynb) | Connect to the workshop server |
+| [01](python%20notebook/01_Dictionary.ipynb) | Search the token list |
+| [02](python%20notebook/02_Map.ipynb) | Find tokens that are close to each other |
+| [03](python%20notebook/03_Spellings.ipynb) | Write one word with different tokens |
+| [04](python%20notebook/04_Images.ipynb) | Make images from token IDs |
+| [05](python%20notebook/05_Text.ipynb) | Predict the next token with Gemma 4 |
 
-**Student laptop with uv** — run these commands from a separate copy of the workshop folder. This environment only needs Jupyter and the lightweight client. It downloads no models.
+**Student laptop with uv** — run these commands from a separate copy of this folder. This environment only needs Jupyter and the lightweight client. It downloads no models.
 
 ```sh
 uv sync --locked --group lab
 uv run --no-sync jupyter lab
 ```
 
-**JupyterHub** — copy the entire folder, open 00 with the Python 3 kernel and install Pillow if needed. Set `ask_for_link = True` in 00 and paste the instructor’s link when prompted. The ignored `.workshop-url` file connects the other notebooks. A `WORKSHOP_URL` environment variable takes priority.
+**JupyterHub** — copy the entire folder, open `python notebook/00_Connect.ipynb` with the Python 3 kernel and install Pillow if needed. Set `ask_for_link = True` in 00 and paste the instructor’s link when prompted. The ignored `.workshop-url` file connects the other notebooks. A `WORKSHOP_URL` environment variable takes priority.
 
 **On the instructor machine** — keep the host environment installed and use `uv run --no-sync jupyter lab` in another terminal. Notebooks default to the running server on port 8761. Avoid running a student-only sync in the same environment because uv will remove the host extras.
 
@@ -115,4 +119,4 @@ For a shared GPU, use `Workshop("sana", server="http://127.0.0.1:8761")` or the 
 
 ### Development
 
-The [handoff](HANDOFF.md) covers module ownership, test commands, validation results and remaining work. All browser assets live in [units/workshop_ui](units/workshop_ui). The UI requires no build step. Refresh the browser after editing static files. Restart the server after Python changes.
+The [handoff](interface/HANDOFF.md) covers module ownership, test commands, validation results and remaining work. All browser assets live in [interface/units/workshop_ui](interface/units/workshop_ui). The UI requires no build step. Refresh the browser after editing static files. Restart the server after Python changes.

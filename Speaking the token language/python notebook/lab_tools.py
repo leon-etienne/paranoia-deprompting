@@ -1,9 +1,10 @@
-"""Helpers for the coding notebooks. Everything model-related comes from units/ via ../workshop_tools.py."""
+"""Helpers for the notebooks. Everything model-related comes from ../interface/units."""
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))  # find units/ and workshop_tools.py one folder up
+sys.path.insert(0, str(HERE.parent / "interface"))  # units/, if it is not installed
+sys.path.insert(0, str(HERE))  # workshop_tools.py
 
 from workshop_tools import workshop, set_server, contact_sheet, save_image  # noqa: E402,F401
 
@@ -314,7 +315,8 @@ def _get(ws, path, **query):
     if path == "/map.json":
         import json
         name = "clip_map.json" if query["model"] == "xl" else "vocab_sample.json"
-        return json.loads((HERE.parent / "units" / "data" / name).read_text(encoding="utf-8-sig"))
+        import units
+        return json.loads((Path(units.__file__).parent / "data" / name).read_text(encoding="utf-8-sig"))
     raise ValueError(path)
 
 
