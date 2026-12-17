@@ -20,8 +20,11 @@ export function editor(kind,el,submit){
   let seq=[],undo=[],redo=[],drag,revision=0,dirty=false,active=0
   const storeKey='draft-'+kind
   const draft=JSON.parse(sessionStorage.getItem(storeKey)||'null')
+  const seedInput=el('.seed')
+  seedInput.value=draft?.seed??42
+  seedInput.oninput=()=>{updateLimits();persist()}
   function persist(){
-    sessionStorage.setItem(storeKey,JSON.stringify({seq,original,source,active,text:input.value,dirty}))
+    sessionStorage.setItem(storeKey,JSON.stringify({seq,original,source,active,text:input.value,dirty,seed:seedInput.value}))
   }
   let original=[],source='',decodeVersion=0
   let mode='spell', merged=false
@@ -38,14 +41,16 @@ export function editor(kind,el,submit){
   el('.spellMode').onclick=()=>inspectorMode('spell')
   function updateLimits(){
     const excess=seq.length-limit
-    go.disabled=dirty||!seq.length||excess>0
+    const invalidSeed=!seedInput.validity.valid
+    go.disabled=dirty||!seq.length||excess>0||invalidSeed
     el('.counter').textContent=seq.length+' / '+limit
     el('.counter').classList.toggle('error',excess>0)
     el('.discard').hidden=!dirty
     el('.build').disabled=!dirty
     el('.editText').disabled=!seq.length||dirty
-    notice.className='notice'+(excess>0?' error':'')
-    notice.textContent=dirty?'Press Enter to replace the sequence, or Esc to discard this draft.':
+    notice.className='notice'+(excess>0||invalidSeed?' error':'')
+    notice.textContent=invalidSeed?'Enter a whole start seed from 0 to 4,294,967,292.':
+      dirty?'Press Enter to replace the sequence, or Esc to discard this draft.':
       excess>0?'Remove '+excess+' highlighted token'+(excess===1?'':'s')+' to generate.':''
   }
   function resetDraft(){
@@ -380,16 +385,18 @@ export function editor(kind,el,submit){
   })
   function restoreRun(run){
     undo.push([seq,active,original,source]);redo=[]
+    seedInput.value=run.seed??42
     resetDraft();source=run.source;original=run.original;seq=run.seq;paint(0)
   }
   const record=historyPanel(kind,el,restoreRun)
   window.addEventListener('recovered',({detail:{body,result,context}})=>{
-    if(body.kind===kind)record({...context,decoded:result.decoded,images:result.images})
+    if(body.kind===kind)record({...context,seed:result.seed??body.seed??42,decoded:result.decoded,images:result.images})
   })
   go.onclick=()=>{
-    if(dirty||!seq.length||seq.length>limit)return
-    const snapshot={seq,original,source,kind,time:new Date().toISOString()}
-    submit({kind,ids:seq.map(x=>x[0])},r=>record({...snapshot,decoded:r.decoded,images:r.images}),snapshot)
+    if(go.disabled||!seedInput.reportValidity())return
+    const seed=seedInput.valueAsNumber
+    const snapshot={seq,original,source,kind,seed,time:new Date().toISOString()}
+    submit({kind,ids:seq.map(x=>x[0]),seed},r=>record({...snapshot,decoded:r.decoded,images:r.images}),snapshot)
   }
   return ()=>{if(!revision){
     if(draft){

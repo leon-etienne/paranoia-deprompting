@@ -101,18 +101,21 @@ class Workshop:
             raise ValueError("Choose a positive limit.")
         return list(islice(self.spellings([integer(token_id)], 0), limit))
 
-    def generate(self, ids):
-        """Return four PIL images in seed order 42–45 without re-tokenizing."""
+    def generate(self, ids, *, seed=42):
+        """Return four PIL images with consecutive seeds, starting at seed."""
+        if isinstance(seed, bool) or not 0 <= integer(seed) <= 2**32 - 4:
+            raise ValueError("Start seed must be between 0 and 4294967292.")
+        seed = integer(seed)
         ids = self._ids(ids)
         if not 1 <= len(ids) <= self.limit:
             raise ValueError(f"{self.model} accepts 1–{self.limit} content tokens. Received {len(ids)}.")
         if self.remote:
-            return self.remote.images(self.model, ids)
+            return self.remote.images(self.model, ids, seed=seed)
         from .workshop_models import Generation, generate
         import json
-        images = generate(Generation(self.model, ids=tuple(ids)))
-        for seed, image in enumerate(images, 42):
-            image.info.update(ids=json.dumps(ids), model=self.model, seed=str(seed))
+        images = generate(Generation(self.model, ids=tuple(ids), seed=seed))
+        for number, image in enumerate(images, seed):
+            image.info.update(ids=json.dumps(ids), model=self.model, seed=str(number))
         return images
 
     def _text(self, kind, text, **kwargs):

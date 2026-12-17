@@ -35,19 +35,21 @@ def contact_sheet(images, tile=320):
     return sheet
 
 
-def save_image(ws, ids, images, seed=42, directory="outputs/notebook"):
+def save_image(ws, ids, images, seed=None, directory="outputs/notebook"):
     """Save an original PNG with its exact token sequence and seed."""
     import json
     from hashlib import sha256
     import re
     from PIL.PngImagePlugin import PngInfo
 
-    if seed not in range(42, 46):
-        raise ValueError("Choose seed 42, 43, 44 or 45.")
-    image = images[seed - 42]
+    by_seed = {int(image.info["seed"]): image for image in images}
+    if seed is None:
+        seed = next(iter(by_seed), None)
+    if seed not in by_seed:
+        raise ValueError("Choose a seed from the generated set.")
+    image = by_seed[seed]
     ids = list(ids)
-    if (image.info.get("model") != ws.model or json.loads(image.info["ids"]) != ids
-            or int(image.info["seed"]) != seed):
+    if image.info.get("model") != ws.model or json.loads(image.info["ids"]) != ids:
         raise ValueError("The sequence or seed changed since generation. Generate again before saving.")
     pieces = ws.pieces(ids)
     split = "·".join(pieces).replace("</w>", "▏")

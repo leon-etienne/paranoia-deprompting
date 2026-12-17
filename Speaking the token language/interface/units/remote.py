@@ -56,15 +56,17 @@ class Remote:
                 return result
             time.sleep(0.75)
 
-    def images(self, model, ids):
-        result = self.submit(kind=model, ids=ids)
+    def images(self, model, ids, *, seed=42):
+        result = self.submit(kind=model, ids=ids, seed=seed)
         images = []
-        for folder, filename in result["images"]:
+        for number, (folder, filename) in enumerate(result["images"], seed):
             path = "/images/" + quote(folder, safe="") + "/" + quote(filename, safe="")
             raw = self.request(path, binary=True)
             image = Image.open(BytesIO(raw), formats=["PNG"])
             image.load()
             if json.loads(image.info["ids"]) != ids or image.info["model"] != model:
                 raise RuntimeError("The returned image does not match your token sequence.")
+            if image.info.get("seed") != str(number):
+                raise RuntimeError("The returned image does not match your requested seed.")
             images.append(image)
         return images

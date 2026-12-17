@@ -34,12 +34,13 @@ def bundle(body:Bundle):
                 name=f"run-{index+1}/{file.name}"
                 archive.write(file,name)
                 images.append(dict(seed=seed,file=name))
+            images.sort(key=lambda image: image["seed"])
             columns.append("<section><h2>"+html.escape(entry["model"])+"</h2><p>"+html.escape(entry["tokens"])+
                            "</p><small>"+str(entry["ids"])+"</small></section>")
         sheet="""<!doctype html><meta charset="utf-8"><title>UNITS experiment</title>
 <style>body{font:16px system-ui;max-width:980px;margin:auto}main{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 section,figure{min-width:0;overflow-wrap:anywhere;break-inside:avoid;margin:0}img{width:100%} @media print{img{max-height:17vh;object-fit:contain}}</style>
-<h1>UNITS · fixed seeds</h1><main>"""+"".join(columns)
+<h1>UNITS · image sets</h1><main>"""+"".join(columns)
         if len(columns)==1:sheet+="<section></section>"
         for i in range(4):
             for entry in manifest:

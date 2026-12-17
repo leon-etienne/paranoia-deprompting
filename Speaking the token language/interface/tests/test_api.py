@@ -30,6 +30,21 @@ class WorkshopAPI(TestCase):
             self.assertEqual(json.loads(image.info["ids"]), sequence)
             self.assertEqual(int(image.info["seed"]), seed)
 
+    def test_start_seed(self):
+        ws = Workshop("sana")
+        with patch.object(core, "generate", return_value=[Image.new("RGB",(4,4)) for _ in range(4)]) as call:
+            images = ws.generate([1], seed=0)
+        self.assertEqual(call.call_args.args[0].seed, 0)
+        self.assertEqual([im.info["seed"] for im in images], ["0","1","2","3"])
+        ws = Workshop("xl", server="http://127.0.0.1:8761")
+        with patch.object(Remote, "submit", return_value={"images":[]}) as submit:
+            ws.generate([1], seed=9)
+            submit.assert_called_once_with(kind="xl", ids=[1], seed=9)
+            for bad in (-1, 2**32-3, True, 0.5):
+                with self.assertRaises((ValueError,TypeError)):
+                    ws.generate([1], seed=bad)
+            self.assertEqual(submit.call_count, 1)
+
     def test_limit_before_submission(self):
         for model, limit in (("xl", 75), ("sana", 299)):
             ws = Workshop(model, server="http://127.0.0.1:8761")

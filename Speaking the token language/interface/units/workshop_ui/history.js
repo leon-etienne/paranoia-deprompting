@@ -42,7 +42,7 @@ export function historyPanel(kind,el,restore){
       const [dir,file]=current.images[i],url='/images/'+dir+'/'+encodeURIComponent(file)
       const card=document.createElement('div'),img=new Image(),link=document.createElement('a')
       img.alt=file;img.src=url
-      link.download=file;link.href=url;link.textContent='↓ Seed '+(42+i)
+      link.download=file;link.href=url;link.textContent='↓ Seed '+((current.seed??42)+i)
       const open=button(card,'',()=>{
         const d=document.createElement('dialog'),large=img.cloneNode()
         button(d,'Close ×',()=>d.close())
@@ -64,7 +64,7 @@ export function historyPanel(kind,el,restore){
       thumb.src='/images/'+dir+'/'+encodeURIComponent(file)
       thumb.loading='lazy';thumb.alt=''
       const text=document.createElement('span')
-      text.textContent=labelOf(run)+' · '+ago(run.time)
+      text.textContent=labelOf(run)+' · Seed '+(run.seed??42)+' · '+ago(run.time)
       text.title=tokensOf(run)
       showTokens(text,run)
       b.append(thumb,text)

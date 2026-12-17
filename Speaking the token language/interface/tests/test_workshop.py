@@ -97,10 +97,16 @@ class WorkshopChecks(unittest.TestCase):
             self.assertEqual(first["decoded"],second["decoded"])
             self.assertNotEqual(first["images"],second["images"])
             self.assertEqual(generate.call_count,2)
+            custom = output.run(replace(job,seed=9))
+            self.assertEqual(generate.call_count,3)
+            self.assertEqual(custom["seed"],9)
+            self.assertNotEqual(first["images"],custom["images"])
+            self.assertTrue(custom["images"][0][1].endswith("_xl_9.png"))
             key, filename = first["images"][0]
-            archive = export.bundle(export.Bundle(runs=[key]))
+            archive = export.bundle(export.Bundle(runs=[key,custom["images"][0][0]]))
             with ZipFile(BytesIO(archive.body)) as z:
-                manifest = json.loads(z.read("experiment.json"))[0]
+                manifest, alternate = json.loads(z.read("experiment.json"))
+                self.assertEqual([x["seed"] for x in alternate["images"]],[9,10,11,12])
                 self.assertEqual(manifest["ids"],list(ids))
                 self.assertEqual(manifest["decoded"],"blue ocean")
                 self.assertEqual([x["seed"] for x in manifest["images"]],[42,43,44,45])
@@ -109,6 +115,16 @@ class WorkshopChecks(unittest.TestCase):
                     self.assertEqual(json.loads(image.info["ids"]),list(ids))
             (Path(temp)/key/filename).unlink()
             self.assertNotEqual(output.run(job)["images"], first["images"])
+
+    def test_seed_limits(self):
+        for kind in ("xl","sana"):
+            fields = dict(student="test-student",kind=kind,ids=[1])
+            self.assertEqual(api.Job(**fields).generation().seed,42)
+            for seed in (0,2**32-4):
+                self.assertEqual(api.Job(**fields,seed=seed).generation().seed,seed)
+            for bad in (-1,2**32-3,True,0.5,"42"):
+                with self.assertRaises(ValueError):
+                    api.Job(**fields,seed=bad)
 
     def test_validate_before_queue(self):
         for bad in (dict(kind="xl",ids=[1]*76),dict(kind="next",text="blue "*600)):

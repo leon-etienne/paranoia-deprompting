@@ -111,9 +111,11 @@ print(ws.split(ids[1]))
 
 variant = next(ws.spellings(ids, index=1))
 assert ws.decode(variant) == ws.decode(ids)
-images = ws.generate(variant)  # four PIL images, no file writes
+images = ws.generate(variant, seed=42)  # four PIL images, no file writes
 images[0].show()
 ```
+
+Both image tabs and `ws.generate` use four consecutive seeds. **Start seed** defaults to 42, so the first set uses 42 through 45. Choose an integer from 0 to 4,294,967,292. Keep the same starting seed when comparing different token splits.
 
 For a shared GPU, use `Workshop("sana", server="http://127.0.0.1:8761")` or the instructor’s HTTPS URL. The same calls now use the server queue. Direct local mode needs the host dependencies and prepared weights. Stop any other GPU worker before loading models directly. Select `"xl"` for CLIP. Keep IDs with their original vocabulary.
 

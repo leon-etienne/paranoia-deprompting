@@ -37,7 +37,7 @@ class Job(BaseModel):
     steps: Literal[2] = 2
     guidance: Literal[4.5] = 4.5
     framing: Literal["standard"] = "standard"
-    seed: Literal[42] = 42
+    seed: int = Field(default=42, strict=True, ge=0, le=2**32 - 4)
 
     def generation(self):
         if self.kind in ("xl","sana"):

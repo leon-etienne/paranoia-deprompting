@@ -201,3 +201,9 @@ button:focus-visible{outline:2px solid #bf632f;outline-offset:1px}
 .studio .sentinel:not([hidden]){height:1px}
 #map #info{min-height:1.5em;margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #map article{min-width:0}
+#results u{background:#b9e2ff;color:#103c60;text-decoration-color:#16669d}
+.goRow{align-items:center;gap:8px;flex-wrap:wrap}
+.goRow .go{flex:1 1 175px;width:auto}
+.seedControl{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px}
+.seedControl input.seed{width:128px;font-variant-numeric:tabular-nums}
+.seedControl input.seed:invalid{border-color:#922912}

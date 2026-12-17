@@ -51,23 +51,27 @@ export async function compare(text,submit){
     button(d,'Export tokens',()=>download(new Blob([JSON.stringify({text,tokens},null,2)],{type:'application/json'}),'tokenizations.json'))
     const status=document.createElement('p'),grid=document.createElement('div')
     grid.className='paired'
+    const control=document.querySelector('#prompt').content.querySelector('.seedControl').cloneNode(true)
+    const seedInput=control.querySelector('.seed')
+    d.append(control)
     const run=button(d,'Generate both · 8 images',async()=>{
-      if(document.body.dataset.busy)return
-      run.disabled=true
+      if(document.body.dataset.busy||!seedInput.reportValidity())return
+      const seed=seedInput.valueAsNumber
+      run.disabled=seedInput.disabled=true
       const runs=[]
       for(const kind of ['xl','sana']){
         if(!d.open)return
         const {ids,pieces}=tokens[kind],seq=ids.map((id,i)=>[id,pieces[i]])
-        const context={kind,source:text,seq,original:seq,time:new Date().toISOString()}
+        const context={kind,source:text,seq,original:seq,seed,time:new Date().toISOString()}
         status.textContent='Generating '+names[kind]+'…'
-        await submit({kind,ids},result=>{
+        await submit({kind,ids,seed},result=>{
           const item={...context,images:result.images}
           runs.push(item)
           window.dispatchEvent(new CustomEvent('recovered',{detail:{body:{kind},context,result}}))
         },context)
         if(runs.length===0||runs.at(-1).kind!==kind){
           status.textContent=document.querySelector('#status').textContent
-          run.disabled=false;return
+          run.disabled=seedInput.disabled=false;return
         }
       }
       status.textContent='SDXL on the left · SANA on the right · equal seed numbers use different model pipelines.'
@@ -75,7 +79,7 @@ export async function compare(text,submit){
       for(let i=0;i<4;i++)for(const r of runs){
         const [dir,file]=r.images[i],img=new Image(),card=document.createElement('figure')
         img.src='/images/'+dir+'/'+encodeURIComponent(file);img.alt=file
-        card.append(img,names[r.kind]+' · '+(42+i));grid.append(card)
+        card.append(img,names[r.kind]+' · '+(seed+i));grid.append(card)
       }
     })
     d.append(status,grid)

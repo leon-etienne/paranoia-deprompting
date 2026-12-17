@@ -41,7 +41,7 @@ def save_set(job, pictures):
         filename = f"{stem}_{job.kind}_{seed}.png"
         img.save(folder / filename, pnginfo=meta)
         images.append([folder.name, filename])
-    return dict(images=images, decoded=decoded)
+    return dict(images=images, decoded=decoded, seed=job.seed)
 
 
 def run(job: Generation):

@@ -39,7 +39,10 @@
 <div class="tokens" tabindex="0" aria-label="Token sequence"></div>
 <div class="readout"><small>Decoded</small><output class="decoded"></output><button class="editText" title="Copy decoded text into a new draft">Edit text</button><small class="delta"></small></div>
 <div class="source replaceText"><textarea rows="1" aria-label="Image prompt" placeholder="Type to replace the sequence">a red moon over the sea</textarea><button class="build">Tokenize ↵</button><button class="discard" hidden>Discard</button></div>
-<div class="goRow"><button class="go" disabled>Generate 4 images</button></div>
+<div class="goRow">
+<label class="seedControl">Start seed <input class="seed" type="number" value="42" min="0" max="4294967292" step="1" required></label>
+<button class="go" disabled>Generate 4 images</button>
+</div>
 <p class="notice" role="status"></p>
 <div class="splits" hidden><div class="tools"><b></b><button class="locate">Map ↗</button><button class="contains">Contains</button><button class="close">Close ×</button></div><div class="inspectorModes"><button class="spellMode" aria-pressed="true">Spellings</button><button class="nearMode" aria-pressed="false">Related</button><button class="detailMode" aria-pressed="false">Details</button></div><div class="facts" hidden></div><div class="merge" hidden></div><div class="panelCols"><div class="spellPane"><div class="rows"></div><div class="sentinel" hidden></div></div><div class="nearPane" hidden><small>Choose a replacement</small><div class="similar"></div></div></div></div>
 </div>
